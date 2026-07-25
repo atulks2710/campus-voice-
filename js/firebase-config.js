@@ -208,7 +208,7 @@ export function sendWhatsAppSOS(phoneNumber, userName, location) {
 // ============================================================
 // VirusTotal API v3 Engine Integration
 // ============================================================
-export const VT_API_KEY = "8c19d7f4905da7a2d9ed0566b77691af17411fcdc6270a44a264eac76ae584e4";
+export const VT_API_KEY = window.VT_API_KEY || "YOUR_VIRUSTOTAL_API_KEY";
 export const VT_API_BASE_URL = "https://www.virustotal.com/api/v3";
 
 export function getVtUrlId(url) {

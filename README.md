@@ -152,7 +152,7 @@ Your live site will be accessible at: `https://sahithyolsav-hackathon.web.app`
 
 The VirusTotal API engine is configured inside `js/firebase-config.js`:
 
-* **API Key**: Registered under `8c19d7f4905da7a2d9ed0566b77691af17411fcdc6270a44a264eac76ae584e4`.
+* **API Key**: Configured via secure environment variable (`YOUR_VIRUSTOTAL_API_KEY`).
 * **URL Encoding**: Implements UTF-8 byte encoding converted to URL-safe Base64 (`getVtUrlId`), stripping trailing RFC3986 padding (`=`) according to official VirusTotal v3 specification.
 
 ---
