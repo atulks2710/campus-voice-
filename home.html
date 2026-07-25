@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — Campus Voice</title>
+  <meta name="description" content="Your Campus Voice dashboard — view stats, recent activity, and quick actions."/>
+  <link rel="stylesheet" href="css/base.css"/>
+  <link rel="stylesheet" href="css/home.css"/>
+</head>
+<body>
+<div id="toast-container"></div>
+<div class="sidebar-backdrop"></div>
+<div class="app-layout">
+
+  <!-- Sidebar -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo">
+        <div class="logo-icon">🎓</div>
+        <div class="logo-text">Campus<span>Voice</span></div>
+      </div>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="user-avatar-initial">S</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebar-user-name">Student</div>
+        <div class="user-role" id="sidebar-user-role">Student</div>
+      </div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="home.html" class="nav-item active"><span class="nav-icon">🏠</span> Dashboard</a>
+      <a href="inbox.html" class="nav-item"><span class="nav-icon">📥</span> Community Inbox</a>
+      <a href="complaints.html" class="nav-item"><span class="nav-icon">📣</span> Complaints</a>
+      <a href="events.html" class="nav-item"><span class="nav-icon">📅</span> Events</a>
+      <a href="polls.html" class="nav-item"><span class="nav-icon">📊</span> Polls & Voting</a>
+      <div class="nav-section-label">Campus</div>
+      <a href="lost-found.html" class="nav-item"><span class="nav-icon">🔍</span> Lost & Found</a>
+      <a href="clubs.html" class="nav-item"><span class="nav-icon">🎭</span> Clubs</a>
+      <a href="map.html" class="nav-item"><span class="nav-icon">🗺️</span> Campus Map</a>
+      <a href="emergency.html" class="nav-item"><span class="nav-icon">🆘</span> Emergency SOS</a>
+    </div>
+    <div class="sidebar-footer">
+      <button class="logout-btn" onclick="handleLogout()">🚪 Sign Out</button>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="hamburger" onclick="toggleSidebar()"><span></span><span></span><span></span></div>
+        <div>
+          <h1>Dashboard</h1>
+          <p id="greeting-text">Good morning, Student!</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-btn" title="Notifications" onclick="location.href='events.html'">🔔</button>
+        <button class="topbar-btn" title="Emergency" onclick="location.href='emergency.html'" style="color:#EF4444">🆘</button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- Stats Row -->
+      <div class="grid grid-4 stats-grid" style="margin-bottom:28px">
+        <div class="stat-card" style="--clr:#6C63FF">
+          <div class="stat-icon" style="background:rgba(108,99,255,0.15)">📣</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-complaints">—</div>
+            <div class="stat-label">My Complaints</div>
+          </div>
+        </div>
+        <div class="stat-card" style="--clr:#10B981">
+          <div class="stat-icon" style="background:rgba(16,185,129,0.15)">📅</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-events">—</div>
+            <div class="stat-label">Upcoming Events</div>
+          </div>
+        </div>
+        <div class="stat-card" style="--clr:#F59E0B">
+          <div class="stat-icon" style="background:rgba(245,158,11,0.15)">📊</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-polls">—</div>
+            <div class="stat-label">Active Polls</div>
+          </div>
+        </div>
+        <div class="stat-card" style="--clr:#3B82F6">
+          <div class="stat-icon" style="background:rgba(59,130,246,0.15)">🔍</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-lostfound">—</div>
+            <div class="stat-label">Lost & Found</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="gap:24px;margin-bottom:28px">
+        <!-- Quick Actions -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Quick Actions</div>
+              <div class="card-subtitle">Most used features</div>
+            </div>
+          </div>
+          <div class="quick-actions-grid">
+            <a href="inbox.html" class="quick-action-btn" id="qa-inbox">
+              <span class="qa-icon">📥</span>
+              <span class="qa-label">Community Inbox</span>
+            </a>
+            <a href="complaints.html" class="quick-action-btn" id="qa-complaint">
+              <span class="qa-icon">📣</span>
+              <span class="qa-label">Report Issue</span>
+            </a>
+            <a href="emergency.html" class="quick-action-btn qa-emergency" id="qa-emergency">
+              <span class="qa-icon">🆘</span>
+              <span class="qa-label">Emergency SOS</span>
+            </a>
+            <a href="events.html" class="quick-action-btn" id="qa-events">
+              <span class="qa-icon">📅</span>
+              <span class="qa-label">View Events</span>
+            </a>
+            <a href="lost-found.html" class="quick-action-btn" id="qa-lost">
+              <span class="qa-icon">🔍</span>
+              <span class="qa-label">Lost & Found</span>
+            </a>
+            <a href="polls.html" class="quick-action-btn" id="qa-polls">
+              <span class="qa-icon">📊</span>
+              <span class="qa-label">Vote in Polls</span>
+            </a>
+            <a href="clubs.html" class="quick-action-btn" id="qa-clubs">
+              <span class="qa-icon">🎭</span>
+              <span class="qa-label">Clubs</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Recent Complaints -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">My Recent Complaints</div>
+              <div class="card-subtitle">Your submitted reports</div>
+            </div>
+            <a href="complaints.html" class="btn btn-secondary btn-sm">View All</a>
+          </div>
+          <div id="recent-complaints-list">
+            <div class="empty-state" style="padding:30px 0">
+              <div class="empty-icon">📭</div>
+              <p>No complaints yet</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="gap:24px">
+        <!-- Upcoming Events -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Upcoming Events</div>
+              <div class="card-subtitle">Campus happenings</div>
+            </div>
+            <a href="events.html" class="btn btn-secondary btn-sm">See All</a>
+          </div>
+          <div id="upcoming-events-list">
+            <div class="empty-state" style="padding:30px 0">
+              <div class="empty-icon">📅</div>
+              <p>No events scheduled</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Polls -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Active Polls</div>
+              <div class="card-subtitle">Cast your vote</div>
+            </div>
+            <a href="polls.html" class="btn btn-secondary btn-sm">All Polls</a>
+          </div>
+          <div id="active-polls-list">
+            <div class="empty-state" style="padding:30px 0">
+              <div class="empty-icon">📊</div>
+              <p>No active polls</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script type="module" src="js/home.js"></script>
+</body>
+</html>

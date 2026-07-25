@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Campus Map — Campus Voice</title>
+  <meta name="description" content="Interactive campus map with key locations on Campus Voice."/>
+  <link rel="stylesheet" href="css/base.css"/>
+  <link rel="stylesheet" href="css/map.css"/>
+</head>
+<body>
+<div id="toast-container"></div>
+<div class="sidebar-backdrop"></div>
+<div class="app-layout">
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><div class="logo"><div class="logo-icon">🎓</div><div class="logo-text">Campus<span>Voice</span></div></div></div>
+    <div class="sidebar-user"><div class="user-avatar" id="user-avatar-initial">S</div><div class="user-info"><div class="user-name" id="sidebar-user-name">Student</div><div class="user-role" id="sidebar-user-role">Student</div></div></div>
+    <div class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="home.html" class="nav-item"><span class="nav-icon">🏠</span> Dashboard</a>
+      <a href="inbox.html" class="nav-item"><span class="nav-icon">📥</span> Community Inbox</a>
+      <a href="complaints.html" class="nav-item"><span class="nav-icon">📣</span> Complaints</a>
+      <a href="events.html" class="nav-item"><span class="nav-icon">📅</span> Events</a>
+      <a href="polls.html" class="nav-item"><span class="nav-icon">📊</span> Polls & Voting</a>
+      <div class="nav-section-label">Campus</div>
+      <a href="lost-found.html" class="nav-item"><span class="nav-icon">🔍</span> Lost & Found</a>
+      <a href="clubs.html" class="nav-item"><span class="nav-icon">🎭</span> Clubs</a>
+      <a href="map.html" class="nav-item active"><span class="nav-icon">🗺️</span> Campus Map</a>
+      <a href="emergency.html" class="nav-item"><span class="nav-icon">🆘</span> Emergency SOS</a>
+    </div>
+    <div class="sidebar-footer"><button class="logout-btn" onclick="handleLogout()">🚪 Sign Out</button></div>
+  </nav>
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="hamburger" onclick="toggleSidebar()"><span></span><span></span><span></span></div>
+        <div><h1>Campus Map</h1><p>Find your way around campus</p></div>
+      </div>
+      <div class="topbar-right">
+        <input type="text" id="map-search" class="form-input" placeholder="🔍 Search location..." style="width:240px" oninput="searchLocation(this.value)"/>
+      </div>
+    </header>
+    <main class="page-content map-page">
+      <div class="map-layout">
+        <!-- Sidebar locations -->
+        <div class="map-sidebar">
+          <div class="map-filter-chips">
+            <button class="chip active" onclick="filterMapCat('all', this)">All</button>
+            <button class="chip" onclick="filterMapCat('academic', this)">📚 Academic</button>
+            <button class="chip" onclick="filterMapCat('hostel', this)">🏠 Hostels</button>
+            <button class="chip" onclick="filterMapCat('amenity', this)">🏪 Amenities</button>
+            <button class="chip" onclick="filterMapCat('medical', this)">🏥 Medical</button>
+            <button class="chip" onclick="filterMapCat('sports', this)">⚽ Sports</button>
+          </div>
+          <div class="locations-list" id="locations-list"></div>
+        </div>
+        <!-- Map area -->
+        <div class="map-container">
+          <div id="campus-map-iframe"></div>
+          <div class="map-overlay-card" id="map-info-card" style="display:none">
+            <div class="map-info-header">
+              <span id="map-info-icon">📍</span>
+              <div>
+                <div id="map-info-name" style="font-weight:700;font-size:15px"></div>
+                <div id="map-info-desc" style="font-size:12px;color:var(--text-muted)"></div>
+              </div>
+              <button onclick="document.getElementById('map-info-card').style.display='none'" style="margin-left:auto;font-size:16px;color:var(--text-muted);background:none">✕</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script type="module" src="js/map.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+/* Admin Dashboard */
+.admin-chart { display: flex; flex-direction: column; gap: 10px; }
+.chart-row { display: flex; align-items: center; gap: 12px; }
+.chart-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); min-width: 100px; }
+.chart-bar-wrap { flex: 1; height: 10px; background: var(--bg-elevated); border-radius: 5px; overflow: hidden; }
+.chart-bar { height: 100%; border-radius: 5px; transition: width 1s cubic-bezier(0.4, 0, 0.2, 1); }
+.chart-count { font-size: 13px; font-weight: 700; color: var(--text-muted); min-width: 24px; text-align: right; }
+
+.admin-complaints-list { display: flex; flex-direction: column; gap: 12px; }
+
+.admin-complaint-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  animation: fadeInUp 0.3s ease;
+  transition: border-color var(--transition-fast);
+}
+.admin-complaint-card:hover { border-color: var(--border-active); }
+.accard-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.accard-title { font-size: 15px; font-weight: 600; flex: 1; }
+.accard-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 12px; color: var(--text-muted); }
+.accard-desc { font-size: 13px; color: var(--text-secondary); margin-bottom: 14px; }
+.accard-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.status-select {
+  padding: 6px 28px 6px 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-family: 'Inter', sans-serif;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%2364748B' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+  background-size: 16px;
+  cursor: pointer;
+}
+.reply-input-row { display: flex; gap: 8px; flex: 1; min-width: 200px; }
+.reply-input { flex: 1; padding: 8px 12px; background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text-primary); font-size: 13px; font-family: inherit; }
+.reply-input:focus { outline: none; border-color: var(--primary); }
+
+/* Admin list items */
+.admin-event-item, .admin-poll-item, .admin-sos-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 13px;
+}
+.admin-event-item:last-child, .admin-poll-item:last-child, .admin-sos-item:last-child { border-bottom: none; }
+.admin-item-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+.admin-item-info { flex: 1; }
+.admin-item-title { font-weight: 600; margin-bottom: 2px; }
+.admin-item-meta { font-size: 12px; color: var(--text-muted); }
+
+/* SOS Alert row */
+.sos-admin-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--danger);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.sos-admin-card.resolved { border-left-color: var(--success); }
+.sos-admin-info { flex: 1; }
+.sos-admin-name { font-size: 14px; font-weight: 700; }
+.sos-admin-detail { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+/* Nav section active fix */
+.sidebar-nav .nav-item.selected {
+  color: var(--primary-light);
+  background: rgba(108, 99, 255, 0.12);
+  border-left-color: var(--primary);
+}

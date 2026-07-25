@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Clubs — Campus Voice</title>
+  <meta name="description" content="Discover campus clubs and student organizations on Campus Voice."/>
+  <link rel="stylesheet" href="css/base.css"/>
+  <link rel="stylesheet" href="css/clubs.css"/>
+</head>
+<body>
+<div id="toast-container"></div>
+<div class="sidebar-backdrop"></div>
+<div class="app-layout">
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><div class="logo"><div class="logo-icon">🎓</div><div class="logo-text">Campus<span>Voice</span></div></div></div>
+    <div class="sidebar-user"><div class="user-avatar" id="user-avatar-initial">S</div><div class="user-info"><div class="user-name" id="sidebar-user-name">Student</div><div class="user-role" id="sidebar-user-role">Student</div></div></div>
+    <div class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="home.html" class="nav-item"><span class="nav-icon">🏠</span> Dashboard</a>
+      <a href="inbox.html" class="nav-item"><span class="nav-icon">📥</span> Community Inbox</a>
+      <a href="complaints.html" class="nav-item"><span class="nav-icon">📣</span> Complaints</a>
+      <a href="events.html" class="nav-item"><span class="nav-icon">📅</span> Events</a>
+      <a href="polls.html" class="nav-item"><span class="nav-icon">📊</span> Polls & Voting</a>
+      <div class="nav-section-label">Campus</div>
+      <a href="lost-found.html" class="nav-item"><span class="nav-icon">🔍</span> Lost & Found</a>
+      <a href="clubs.html" class="nav-item active"><span class="nav-icon">🎭</span> Clubs</a>
+      <a href="map.html" class="nav-item"><span class="nav-icon">🗺️</span> Campus Map</a>
+      <a href="emergency.html" class="nav-item"><span class="nav-icon">🆘</span> Emergency SOS</a>
+    </div>
+    <div class="sidebar-footer"><button class="logout-btn" onclick="handleLogout()">🚪 Sign Out</button></div>
+  </nav>
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="hamburger" onclick="toggleSidebar()"><span></span><span></span><span></span></div>
+        <div><h1>Clubs & Activities</h1><p>Discover and join student organizations</p></div>
+      </div>
+      <div class="topbar-right" id="admin-add-club" style="display:none">
+        <button class="btn btn-primary" onclick="openClubModal()">+ Add Club</button>
+      </div>
+    </header>
+    <main class="page-content">
+      <!-- Announcements -->
+      <div class="section-header"><div class="section-title">📢 Latest <span>Announcements</span></div></div>
+      <div class="announcements-list" id="announcements-list">
+        <div class="loading-placeholder"><div class="spinner"></div></div>
+      </div>
+
+      <div class="section-header" style="margin-top:28px">
+        <div class="section-title">🎭 Campus <span>Clubs</span></div>
+        <div class="filter-chips">
+          <button class="chip active" onclick="filterClubs('all', this)">All</button>
+          <button class="chip" onclick="filterClubs('tech', this)">💻 Tech</button>
+          <button class="chip" onclick="filterClubs('arts', this)">🎨 Arts</button>
+          <button class="chip" onclick="filterClubs('sports', this)">⚽ Sports</button>
+          <button class="chip" onclick="filterClubs('cultural', this)">🎭 Cultural</button>
+          <button class="chip" onclick="filterClubs('social', this)">🌍 Social</button>
+        </div>
+      </div>
+      <div class="clubs-grid" id="clubs-grid">
+        <div class="loading-placeholder" style="grid-column:1/-1"><div class="spinner"></div><p>Loading clubs...</p></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Add Club Modal -->
+<div class="modal-overlay" id="club-modal">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-header">
+      <div class="modal-title">🎭 Add Club / Announcement</div>
+      <button class="modal-close" onclick="closeClubModal()">✕</button>
+    </div>
+    <form id="club-form" onsubmit="submitClub(event)">
+      <div class="form-group"><label class="form-label">Type</label>
+        <select id="cl-type" class="form-select">
+          <option value="club">Club</option>
+          <option value="announcement">Announcement</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Name / Title</label><input type="text" id="cl-name" class="form-input" placeholder="Club name or announcement title" required /></div>
+      <div class="form-group"><label class="form-label">Description</label><textarea id="cl-desc" class="form-textarea" placeholder="Description..." rows="3" required></textarea></div>
+      <div class="grid grid-2" style="gap:12px">
+        <div class="form-group"><label class="form-label">Category</label>
+          <select id="cl-category" class="form-select">
+            <option value="tech">💻 Tech</option>
+            <option value="arts">🎨 Arts</option>
+            <option value="sports">⚽ Sports</option>
+            <option value="cultural">🎭 Cultural</option>
+            <option value="social">🌍 Social</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">Contact / Link</label><input type="text" id="cl-contact" class="form-input" placeholder="Email / WhatsApp / Link" /></div>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:8px">
+        <button type="button" class="btn btn-secondary" onclick="closeClubModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary" style="flex:1">Publish</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script type="module" src="js/clubs.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Polls & Voting — Campus Voice</title>
+  <meta name="description" content="Vote in campus polls and see live results on Campus Voice."/>
+  <link rel="stylesheet" href="css/base.css"/>
+  <link rel="stylesheet" href="css/polls.css"/>
+</head>
+<body>
+<div id="toast-container"></div>
+<div class="sidebar-backdrop"></div>
+<div class="app-layout">
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><div class="logo"><div class="logo-icon">🎓</div><div class="logo-text">Campus<span>Voice</span></div></div></div>
+    <div class="sidebar-user"><div class="user-avatar" id="user-avatar-initial">S</div><div class="user-info"><div class="user-name" id="sidebar-user-name">Student</div><div class="user-role" id="sidebar-user-role">Student</div></div></div>
+    <div class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="home.html" class="nav-item"><span class="nav-icon">🏠</span> Dashboard</a>
+      <a href="inbox.html" class="nav-item"><span class="nav-icon">📥</span> Community Inbox</a>
+      <a href="complaints.html" class="nav-item"><span class="nav-icon">📣</span> Complaints</a>
+      <a href="events.html" class="nav-item"><span class="nav-icon">📅</span> Events</a>
+      <a href="polls.html" class="nav-item active"><span class="nav-icon">📊</span> Polls & Voting</a>
+      <div class="nav-section-label">Campus</div>
+      <a href="lost-found.html" class="nav-item"><span class="nav-icon">🔍</span> Lost & Found</a>
+      <a href="clubs.html" class="nav-item"><span class="nav-icon">🎭</span> Clubs</a>
+      <a href="map.html" class="nav-item"><span class="nav-icon">🗺️</span> Campus Map</a>
+      <a href="emergency.html" class="nav-item"><span class="nav-icon">🆘</span> Emergency SOS</a>
+    </div>
+    <div class="sidebar-footer"><button class="logout-btn" onclick="handleLogout()">🚪 Sign Out</button></div>
+  </nav>
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="hamburger" onclick="toggleSidebar()"><span></span><span></span><span></span></div>
+        <div><h1>Polls & Voting</h1><p>Your voice shapes campus decisions</p></div>
+      </div>
+      <div class="topbar-right" id="admin-create-poll" style="display:none">
+        <button class="btn btn-primary" onclick="openPollModal()">+ Create Poll</button>
+      </div>
+    </header>
+    <main class="page-content">
+      <div class="polls-grid" id="polls-grid">
+        <div class="loading-placeholder"><div class="spinner"></div><p>Loading polls...</p></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Create Poll Modal -->
+<div class="modal-overlay" id="poll-modal">
+  <div class="modal" style="max-width:540px">
+    <div class="modal-header">
+      <div class="modal-title">📊 Create Poll</div>
+      <button class="modal-close" onclick="closePollModal()">✕</button>
+    </div>
+    <form id="poll-form" onsubmit="submitPoll(event)">
+      <div class="form-group"><label class="form-label">Question</label><input type="text" id="p-question" class="form-input" placeholder="What do you want to ask?" required /></div>
+      <div class="form-group">
+        <label class="form-label">Options</label>
+        <div id="poll-options-container">
+          <input type="text" class="form-input poll-option-input" placeholder="Option 1" style="margin-bottom:8px" required />
+          <input type="text" class="form-input poll-option-input" placeholder="Option 2" style="margin-bottom:8px" required />
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="addPollOption()">+ Add Option</button>
+      </div>
+      <div class="form-group"><label class="form-label">End Date</label><input type="datetime-local" id="p-end" class="form-input" /></div>
+      <div style="display:flex;gap:12px;margin-top:8px">
+        <button type="button" class="btn btn-secondary" onclick="closePollModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary" style="flex:1">Create Poll</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script type="module" src="js/polls.js"></script>
+</body>
+</html>
