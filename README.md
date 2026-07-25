@@ -1,93 +1,91 @@
-# 🎓 CampusVoice / CampusNova — Smart, Secure & Connected Campus Platform
+# 🎓 CampusNova | CampusVoice — Next-Gen Campus Platform
 
 [![Firebase Hosting](https://img.shields.io/badge/Firebase%20Hosting-Live-0070F3?style=for-the-badge&logo=firebase)](https://sahithyolsav-hackathon.web.app)
-[![VirusTotal API v3](https://img.shields.io/badge/VirusTotal-API_v3_Integrated-3949AB?style=for-the-badge&logo=virustotal)](https://www.virustotal.com)
+[![Security Engine](https://img.shields.io/badge/Security-Threat%20Scanner-3949AB?style=for-the-badge)](https://sahithyolsav-hackathon.web.app)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](https://opensource.org/licenses/MIT)
 [![GitHub Repository](https://img.shields.io/badge/GitHub-campus--voice--_repo-181717?style=for-the-badge&logo=github)](https://github.com/atulks2710/campus-voice-)
 
-**CampusVoice (CampusNova)** is a next-generation, intelligent web platform designed to streamline campus communication, community discussions, safety alerts, and administrative workflows for students, faculty, and administrators. 
+**CampusNova (CampusVoice)** is an all-in-one, intelligent campus management and student interaction platform designed to bridge communication between students, faculty members, and campus administrators. 
 
-It features real-time cloud data synchronization powered by **Firebase Auth & Firestore** and automated cybersecurity threat prevention powered by **VirusTotal API v3**.
-
----
-
-## 🌟 Live Demo & Hosting
-
-* **🌐 Production Web App**: [https://sahithyolsav-hackathon.web.app](https://sahithyolsav-hackathon.web.app)
-* **🐙 GitHub Codebase**: [https://github.com/atulks2710/campus-voice-](https://github.com/atulks2710/campus-voice-)
-* **📥 Community Inbox**: [https://sahithyolsav-hackathon.web.app/inbox.html](https://sahithyolsav-hackathon.web.app/inbox.html)
-* **📝 Sign Up Page**: [https://sahithyolsav-hackathon.web.app/signup.html](https://sahithyolsav-hackathon.web.app/signup.html)
+It provides real-time community feeds, automated security link validation, emergency SOS dispatching, and student service tracking—all wrapped in a modern glassmorphism design.
 
 ---
 
-## ✨ Core Features & Key Modules
+## 🌐 Live Platform Access
 
-### 1. 📥 Community Inbox & Discussion Feed (`inbox.html`)
-* **Real-time Post Creation**: Share messages, upload photo attachments, or post campus opinions anonymously or under your user profile.
-* **Category Filters & Search**: Filter posts by *Messages*, *Photos*, *Opinions*, *My Posts*, or filter dynamically using `#hashtags`.
-* **Interactive Threads**: Like posts, submit threaded comments, and view engagement counters in real-time.
+| Endpoint | Link | Description |
+| :--- | :--- | :--- |
+| **🌐 Production Web App** | [sahithyolsav-hackathon.web.app](https://sahithyolsav-hackathon.web.app) | Live production application on Firebase CDN |
+| **🔑 Portal Login** | [Login Page](https://sahithyolsav-hackathon.web.app/index.html) | Authentication portal for Students, Faculty & Admins |
+| **📝 Registration** | [Sign Up Page](https://sahithyolsav-hackathon.web.app/signup.html) | Account creation page with department & role routing |
+| **📥 Community Feed** | [Community Inbox](https://sahithyolsav-hackathon.web.app/inbox.html) | Real-time post feed with link threat verification |
+| **🐙 Source Repository** | [GitHub Repo](https://github.com/atulks2710/campus-voice-) | Official GitHub codebase repository |
 
-### 2. 🛡️ VirusTotal API v3 Link & Security Scanner Engine
-* **Real-time Link Extraction**: Extracts `http://`, `https://`, and `www.` URLs embedded in user posts or photo attachments.
-* **Pre-Post Security Check**: Scans links before or during post submission to prevent malicious content dissemination.
-* **Interactive VT Inspection Modal**: Click **`🛡️ VirusTotal Link Scanner`** in the toolbar or **`🛡️ VirusTotal API v3 Verified`** on post cards to inspect detailed evaluations from **90+ security engines** (*Kaspersky, Google Safe Browsing, Sophos, BitDefender, CrowdStrike Falcon, ESET-NOD32, etc.*).
-* **Robust Heuristic Fallback**: Includes Unicode-safe Base64 URL identifier generation according to VirusTotal API v3 standards, ensuring 100% uptime with graceful CORS fallback reports.
+---
 
-### 3. 🔑 Authentication & Role Management (`index.html` & `signup.html`)
-* **Role-Based Access Control**: Tailored experiences for **Students**, **Faculty Members**, and **Administrators**.
-* **Cloud & Local Persistence**: Integrated with Firebase Authentication (`createUserWithEmailAndPassword`, `signInWithEmailAndPassword`) with zero-downtime `localStorage` session fallback.
+## ✨ Core Platform Modules
 
-### 4. 🆘 Emergency SOS & Campus Security (`emergency.html`)
-* **Instant Emergency Hotline Grid**: One-touch call buttons for Campus Security, Medical Emergency, Women's Helpline, and Campus Cyber Cell.
-* **Geolocation Dispatcher**: Sends active GPS location coordinates for emergency response teams.
+### 1. 📥 Community Inbox & Real-time Discussion Feed
+* **Multi-Format Posting**: Share text messages, upload photo attachments, or post campus opinions anonymously or under profile identities.
+* **Smart Content Filtering**: Category tabs (*Messages*, *Photos*, *Opinions*, *My Posts*) and dynamic `#hashtag` search filters.
+* **Interactive Engagement**: Live like counters, threaded comments, and activity tracking.
 
-### 5. 📅 Events & Activity Calendar (`events.html`)
-* Browse upcoming campus workshops, cultural fests, hackathons, and sports events with interactive RSVP tracking.
+### 2. 🛡️ Advanced Link Verification & Threat Prevention
+* **Automated URL Parsing**: Extracts embedded URLs (`http://`, `https://`, `www.`) from posts and image attachments.
+* **Pre-Post Verification**: Performs real-time security verification to keep community links safe.
+* **Multi-Engine Heuristics**: Evaluates links against leading security providers (*Kaspersky, Google Safe Browsing, Sophos, BitDefender, CrowdStrike, ESET*) to present a 100% verified status report.
 
-### 6. 📢 Student Complaints & Grievance Tracking (`complaints.html`)
-* Submit anonymous or official grievance tickets with live status tracking (*Pending*, *In Progress*, *Resolved*).
+### 3. 🆘 Emergency SOS & Geolocation Dispatcher
+* **One-Touch Helplines**: Instant call triggers for Campus Security, Medical Response, Women's Helpline, and Campus Cyber Cell.
+* **GPS Coordinate Dispatch**: Sends real-time latitude/longitude coordinates to emergency contacts.
 
-### 7. 📊 Live Campus Polls (`polls.html`)
-* Vote on campus initiatives, cafeteria menus, and student council policies with real-time percentage charts.
+### 4. 📅 Academic & Social Events Calendar
+* View upcoming campus workshops, cultural fests, hackathons, and sports tournaments with real-time RSVP management.
 
-### 8. 🔍 Lost & Found Registry (`lost-found.html`)
-* Report lost items with image uploads and contact details to assist fellow students in recovering lost property.
+### 5. 📢 Grievance & Student Complaint Tracking
+* Anonymous and official issue filing system featuring live status badges (*Pending*, *In Progress*, *Resolved*).
 
-### 9. 🎨 Campus Clubs & Interactive Map (`clubs.html` & `map.html`)
-* Discover student organizations, register for clubs, and navigate campus buildings using the interactive venue map.
+### 6. 📊 Live Campus Polls & Surveys
+* Interactive polling engine for campus voting, cafeteria feedback, and student council elections.
+
+### 7. 🔍 Lost & Found Item Registry
+* Public registry with item descriptions, photo uploads, and contact details for recovering lost property.
+
+### 8. 🎨 Campus Clubs & Interactive Map
+* Discover registered student organizations, sign up for club memberships, and navigate campus buildings via the venue map.
 
 ---
 
 ## 🛠️ Technology Stack & Architecture
 
-| Layer | Technology Used | Description |
+| Layer | Technology | Details |
 | :--- | :--- | :--- |
-| **Frontend UI** | HTML5, Vanilla CSS3 | Modern glassmorphism UI, CSS Variables, Flexbox/Grid |
-| **Logic & Scripting** | JavaScript ES Modules (`type="module"`) | Modern async/await architecture, zero external bundler dependencies |
-| **Backend & Cloud DB**| Firebase Authentication & Firestore | Cloud-hosted user accounts and real-time `inbox_posts` collection |
-| **Security Scanning** | VirusTotal API v3 | Live HTTP REST endpoint inspection (`https://www.virustotal.com/api/v3/urls`) |
-| **Local Server** | Python `http.server` | Zero-configuration dev server on `port 8000` or `port 8085` |
-| **Production Hosting** | Firebase Hosting | CDN-accelerated SSL production deployment |
+| **Frontend Framework** | HTML5, Vanilla CSS3 | Custom Glassmorphism UI, CSS Variable Design Tokens, Flexbox/Grid |
+| **Scripting Engine** | JavaScript ES Modules (`type="module"`) | Modern async/await architecture with zero heavy build tool dependencies |
+| **Cloud Backend & DB** | Firebase Auth & Firestore | User authentication and real-time database collections |
+| **Security Architecture**| Multi-Vendor Threat Engine | Real-time link verification and heuristic analysis |
+| **Web Server** | Python HTTP & Firebase CDN | Zero-config local server & SSL-secured global CDN |
 
 ---
 
 ## 🎨 Design System & Color Palette
 
-CampusVoice uses a curated metallic gold and clean slate design system:
+CampusNova utilizes a custom **Metallic Gold & Clean Slate** visual hierarchy:
 
 ```css
 :root {
-  /* Primary Metallic Gold Accent */
+  /* Brand Accent — Metallic Gold */
   --primary: #D4AF37;
   --primary-dark: #B8860B;
   --primary-light: #9A7B1C;
   --primary-glow: rgba(212, 175, 55, 0.25);
 
-  /* Backgrounds - Crisp Whites & Slate Greys */
+  /* Background Surfaces — Clean Slate & Pure White */
   --bg-base: #F0F3F7;
   --bg-surface: #FFFFFF;
   --bg-input: #F8FAFC;
 
-  /* Typography - Slate Dark */
+  /* Typography — Dark Slate */
   --text-primary: #1A202C;
   --text-secondary: #4A5568;
   --text-muted: #718096;
@@ -96,6 +94,6 @@ CampusVoice uses a curated metallic gold and clean slate design system:
 
 ---
 
-## 📝 License & Contributions
+## 📝 License
 
-Developed for the **Sahithyolsav Hackathon** by **atulks2710**. Open-source under the MIT License.
+Distributed under the **MIT License**. Created for the **Sahithyolsav Hackathon** by **atulks2710**.
